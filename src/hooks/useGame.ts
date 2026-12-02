@@ -75,7 +75,20 @@ export function useGame({
   }, [timeLeft]);
 
   function showNextEquation() {
-    setEquation(generateEquation(difficulty));
+    let next = generateEquation(difficulty);
+    let attempt = 0;
+
+    while (
+      attempt < 100 &&
+      next.left === equation.left &&
+      next.operator === equation.operator &&
+      next.right === equation.right
+    ) {
+      next = generateEquation(difficulty);
+      attempt += 1;
+    }
+
+    setEquation(next);
     setInput('');
   }
 
@@ -114,7 +127,7 @@ export function useGame({
       return;
     }
 
-    if (!answer.startsWith(value)) {
+    if (value.length >= answer.length) {
       handleMiss(value);
       return;
     }

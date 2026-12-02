@@ -1,10 +1,20 @@
 import { act, renderHook } from '@testing-library/react';
+import type { Equation } from 'src/types/game';
+import { generateEquation } from 'src/utils/equation';
 
 import type { GameController } from './useGame';
 import { useGame } from './useGame';
 
+const equations: readonly Equation[] = [
+  { left: 7, operator: '×', right: 8, answer: 56 },
+  { left: 14, operator: '×', right: 4, answer: 56 },
+  { left: 28, operator: '×', right: 2, answer: 56 },
+];
+
+let equationIndex = 0;
+
 vi.mock('src/utils/equation', () => ({
-  generateEquation: () => ({ left: 7, operator: '×', right: 8, answer: 56 }),
+  generateEquation: vi.fn(),
 }));
 
 function typeDigits(result: { current: GameController }, value: string): void {
@@ -17,6 +27,12 @@ function typeDigits(result: { current: GameController }, value: string): void {
 
 beforeEach(() => {
   vi.useFakeTimers();
+  equationIndex = 0;
+  vi.mocked(generateEquation).mockImplementation(() => {
+    const eq = equations[equationIndex];
+    equationIndex = (equationIndex + 1) % equations.length;
+    return { ...eq };
+  });
 });
 
 afterEach(() => {
@@ -62,6 +78,24 @@ describe('useGame', () => {
     expect(result.current.input).toBe('');
   });
 
+  it('does not repeat the same equation consecutively', () => {
+    const onFinish = vi.fn();
+    const { result } = renderHook(() =>
+      useGame({ difficulty: 'easy', onFinish }),
+    );
+
+    typeDigits(result, '56');
+
+    const previousEquation = result.current.equation;
+
+    act(() => {
+      result.current.changeInput('56');
+    });
+
+    expect(result.current.equation).not.toEqual(previousEquation);
+    expect(result.current.equation.answer).toBe(56);
+  });
+
   it('keeps partial answers and sanitizes input', () => {
     const onFinish = vi.fn();
     const { result } = renderHook(() =>
@@ -74,6 +108,47 @@ describe('useGame', () => {
 
     expect(result.current.input).toBe('5');
     expect(result.current.score).toBe(0);
+  });
+
+  it('does not score a multi-digit answer wrong on the first digit', () => {
+    const onFinish = vi.fn();
+    const { result } = renderHook(() =>
+      useGame({ difficulty: 'easy', onFinish }),
+    );
+
+    act(() => {
+      result.current.appendDigit('7');
+    });
+
+    expect(result.current.input).toBe('7');
+    expect(result.current.feedback).toBeNull();
+    expect(result.current.score).toBe(0);
+
+    act(() => {
+      result.current.backspace();
+    });
+
+    expect(result.current.input).toBe('');
+
+    typeDigits(result, '56');
+
+    expect(result.current.feedback).toBe('correct');
+    expect(result.current.score).toBe(1);
+  });
+
+  it('scores a complete wrong multi-digit answer immediately', () => {
+    const onFinish = vi.fn();
+    const { result } = renderHook(() =>
+      useGame({ difficulty: 'easy', onFinish }),
+    );
+
+    act(() => {
+      result.current.changeInput('57');
+    });
+
+    expect(result.current.feedback).toBe('wrong');
+    expect(result.current.score).toBe(0);
+    expect(result.current.input).toBe('');
   });
 
   it('starts a new equation after a miss', () => {
@@ -146,7 +221,7 @@ describe('useGame', () => {
           outcome: 'correct',
         },
         {
-          equation: { left: 7, operator: '×', right: 8, answer: 56 },
+          equation: { left: 14, operator: '×', right: 4, answer: 56 },
           given: '',
           outcome: 'skipped',
         },
@@ -184,12 +259,12 @@ describe('useGame', () => {
           outcome: 'correct',
         },
         {
-          equation: { left: 7, operator: '×', right: 8, answer: 56 },
+          equation: { left: 14, operator: '×', right: 4, answer: 56 },
           given: '56',
           outcome: 'correct',
         },
         {
-          equation: { left: 7, operator: '×', right: 8, answer: 56 },
+          equation: { left: 28, operator: '×', right: 2, answer: 56 },
           given: '55',
           outcome: 'wrong',
         },
