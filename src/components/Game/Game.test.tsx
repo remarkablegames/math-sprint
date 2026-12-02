@@ -143,6 +143,7 @@ describe('Game timer', () => {
       score: 0,
       attempts: 0,
       bestStreak: 0,
+      history: [],
     });
   });
 });

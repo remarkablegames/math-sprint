@@ -1,4 +1,25 @@
-import type { Difficulty, GameResult } from 'src/types/game';
+import type { Difficulty, EquationOutcome, GameResult } from 'src/types/game';
+
+const OUTCOME_CONTENT: Record<
+  EquationOutcome,
+  { className: string; label: string }
+> = {
+  correct: {
+    className:
+      'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300',
+    label: 'Correct',
+  },
+  wrong: {
+    className:
+      'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300',
+    label: 'Wrong',
+  },
+  skipped: {
+    className:
+      'bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300',
+    label: 'Skipped',
+  },
+};
 
 interface GameOverProps {
   bestScore: number;
@@ -80,6 +101,59 @@ export function GameOver({
           </dd>
         </div>
       </dl>
+
+      <details className="group mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/80 text-left dark:border-slate-700 dark:bg-slate-800/40">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 text-sm font-bold text-slate-700 transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-slate-200 dark:hover:bg-slate-700/60 [&::-webkit-details-marker]:hidden">
+          <span>
+            Review answers
+            <span className="ml-2 font-semibold text-slate-400 dark:text-slate-500">
+              ({result.history.length})
+            </span>
+          </span>
+          <span
+            aria-hidden="true"
+            className="text-slate-400 transition-transform group-open:rotate-180 dark:text-slate-500"
+          >
+            ▾
+          </span>
+        </summary>
+
+        {result.history.length === 0 ? (
+          <p className="border-t border-slate-200 px-4 py-3.5 text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
+            No equations to review this round.
+          </p>
+        ) : (
+          <ol className="max-h-64 space-y-2 overflow-y-auto border-t border-slate-200 p-3 dark:border-slate-700">
+            {result.history.map((entry, index) => {
+              const outcome = OUTCOME_CONTENT[entry.outcome];
+
+              return (
+                <li
+                  className="flex items-center justify-between gap-3 rounded-xl bg-white px-3 py-2 dark:bg-slate-900/70"
+                  key={`${String(entry.equation.left)}-${entry.equation.operator}-${String(entry.equation.right)}-${entry.given}-${entry.outcome}-${String(index)}`}
+                >
+                  <div>
+                    <p className="text-sm font-bold text-slate-900 tabular-nums dark:text-white">
+                      {entry.equation.left} {entry.equation.operator}{' '}
+                      {entry.equation.right} = {entry.equation.answer}
+                    </p>
+                    {entry.outcome === 'wrong' && (
+                      <p className="mt-0.5 text-sm text-rose-600 dark:text-rose-400">
+                        You answered {entry.given}
+                      </p>
+                    )}
+                  </div>
+                  <span
+                    className={`shrink-0 rounded-full px-2.5 py-1 text-sm font-bold ${outcome.className}`}
+                  >
+                    {outcome.label}
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
+        )}
+      </details>
 
       <div className="mt-5 space-y-2">
         <button

@@ -3,6 +3,8 @@ import { GAME_DURATION_SECONDS } from 'src/constants/game';
 import type {
   Difficulty,
   Equation,
+  EquationHistoryEntry,
+  EquationOutcome,
   Feedback,
   GameResult,
 } from 'src/types/game';
@@ -40,10 +42,11 @@ export function useGame({
   const [streak, setStreak] = useState(0);
   const [bestStreak, setBestStreak] = useState(0);
   const [feedback, setFeedback] = useState<Feedback>(null);
+  const [history, setHistory] = useState<EquationHistoryEntry[]>([]);
   const [timeLeft, setTimeLeft] = useState(duration);
 
   const finishGame = useEffectEvent(() => {
-    onFinish({ score, attempts, bestStreak });
+    onFinish({ score, attempts, bestStreak, history });
   });
 
   useEffect(() => {
@@ -76,9 +79,17 @@ export function useGame({
     setInput('');
   }
 
-  function handleCorrect() {
+  function recordEquation(given: string, outcome: EquationOutcome) {
+    setHistory((currentHistory) => [
+      ...currentHistory,
+      { equation, given, outcome },
+    ]);
+  }
+
+  function handleCorrect(value: string) {
     const nextStreak = streak + 1;
 
+    recordEquation(value, 'correct');
     setAttempts((currentAttempts) => currentAttempts + 1);
     setScore((currentScore) => currentScore + 1);
     setStreak(nextStreak);
@@ -87,7 +98,8 @@ export function useGame({
     showNextEquation();
   }
 
-  function handleMiss() {
+  function handleMiss(value: string) {
+    recordEquation(value, 'wrong');
     setAttempts((currentAttempts) => currentAttempts + 1);
     setStreak(0);
     setFeedback('wrong');
@@ -98,12 +110,12 @@ export function useGame({
     const answer = String(equation.answer);
 
     if (value === answer) {
-      handleCorrect();
+      handleCorrect(value);
       return;
     }
 
     if (!answer.startsWith(value)) {
-      handleMiss();
+      handleMiss(value);
       return;
     }
 
@@ -125,6 +137,7 @@ export function useGame({
   }
 
   function skip() {
+    recordEquation('', 'skipped');
     setStreak(0);
     setFeedback(null);
     showNextEquation();

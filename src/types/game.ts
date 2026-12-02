@@ -21,10 +21,19 @@ export interface BestScores {
   hard: number;
 }
 
+export type EquationOutcome = 'correct' | 'wrong' | 'skipped';
+
+export interface EquationHistoryEntry {
+  equation: Equation;
+  given: string;
+  outcome: EquationOutcome;
+}
+
 export interface GameResult {
   score: number;
   attempts: number;
   bestStreak: number;
+  history: EquationHistoryEntry[];
 }
 
 export type Feedback = 'correct' | 'wrong' | null;

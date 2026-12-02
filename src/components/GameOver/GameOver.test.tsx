@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { GameOver } from '.';
 
 describe('GameOver component', () => {
-  it('shows the result summary and personal best', () => {
+  it('shows the result summary, personal best, and answer review', () => {
     render(
       <GameOver
         bestScore={12}
@@ -12,7 +12,28 @@ describe('GameOver component', () => {
         isNewBest={false}
         onChangeDifficulty={vi.fn()}
         onPlayAgain={vi.fn()}
-        result={{ score: 8, attempts: 10, bestStreak: 5 }}
+        result={{
+          score: 8,
+          attempts: 10,
+          bestStreak: 5,
+          history: [
+            {
+              equation: { left: 7, operator: '×', right: 8, answer: 56 },
+              given: '56',
+              outcome: 'correct',
+            },
+            {
+              equation: { left: 9, operator: '+', right: 4, answer: 13 },
+              given: '12',
+              outcome: 'wrong',
+            },
+            {
+              equation: { left: 6, operator: '÷', right: 3, answer: 2 },
+              given: '',
+              outcome: 'skipped',
+            },
+          ],
+        }}
       />,
     );
 
@@ -24,6 +45,17 @@ describe('GameOver component', () => {
     expect(screen.getByText('80%')).toBeInTheDocument();
     expect(screen.getByText('5')).toBeInTheDocument();
     expect(screen.getByText('medium')).toBeInTheDocument();
+
+    expect(screen.getByText(/review answers/i)).toBeInTheDocument();
+    expect(screen.getByText('(3)')).toBeInTheDocument();
+    expect(screen.getByText('7 × 8 = 56')).toBeInTheDocument();
+    expect(screen.getByText('9 + 4 = 13')).toBeInTheDocument();
+    expect(screen.getByText('6 ÷ 3 = 2')).toBeInTheDocument();
+    expect(screen.getByText('You answered 12')).toBeInTheDocument();
+    expect(screen.getByText('Correct')).toBeInTheDocument();
+    expect(screen.getByText('Wrong')).toBeInTheDocument();
+    expect(screen.getByText('Skipped')).toBeInTheDocument();
+    expect(screen.getAllByText(/you answered/i)).toHaveLength(1);
   });
 
   it('announces a new personal best and handles an empty run', () => {
@@ -34,12 +66,16 @@ describe('GameOver component', () => {
         isNewBest
         onChangeDifficulty={vi.fn()}
         onPlayAgain={vi.fn()}
-        result={{ score: 0, attempts: 0, bestStreak: 0 }}
+        result={{ score: 0, attempts: 0, bestStreak: 0, history: [] }}
       />,
     );
 
     expect(screen.getByText('✨ New personal best!')).toBeInTheDocument();
     expect(screen.getByText('0%')).toBeInTheDocument();
+    expect(screen.getByText('(0)')).toBeInTheDocument();
+    expect(
+      screen.getByText('No equations to review this round.'),
+    ).toBeInTheDocument();
   });
 
   it('handles play again and change difficulty', async () => {
@@ -54,7 +90,18 @@ describe('GameOver component', () => {
         isNewBest={false}
         onChangeDifficulty={onChangeDifficulty}
         onPlayAgain={onPlayAgain}
-        result={{ score: 3, attempts: 3, bestStreak: 3 }}
+        result={{
+          score: 3,
+          attempts: 3,
+          bestStreak: 3,
+          history: [
+            {
+              equation: { left: 7, operator: '×', right: 8, answer: 56 },
+              given: '56',
+              outcome: 'correct',
+            },
+          ],
+        }}
       />,
     );
 

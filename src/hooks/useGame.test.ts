@@ -130,6 +130,28 @@ describe('useGame', () => {
     expect(result.current.streak).toBe(0);
     expect(result.current.input).toBe('');
     expect(result.current.feedback).toBeNull();
+
+    act(() => {
+      vi.advanceTimersByTime(60000);
+    });
+
+    expect(onFinish).toHaveBeenCalledWith({
+      score: 1,
+      attempts: 1,
+      bestStreak: 1,
+      history: [
+        {
+          equation: { left: 7, operator: '×', right: 8, answer: 56 },
+          given: '56',
+          outcome: 'correct',
+        },
+        {
+          equation: { left: 7, operator: '×', right: 8, answer: 56 },
+          given: '',
+          outcome: 'skipped',
+        },
+      ],
+    });
   });
 
   it('tracks the best streak and reports the final result', () => {
@@ -155,6 +177,28 @@ describe('useGame', () => {
       score: 3,
       attempts: 4,
       bestStreak: 2,
+      history: [
+        {
+          equation: { left: 7, operator: '×', right: 8, answer: 56 },
+          given: '56',
+          outcome: 'correct',
+        },
+        {
+          equation: { left: 7, operator: '×', right: 8, answer: 56 },
+          given: '56',
+          outcome: 'correct',
+        },
+        {
+          equation: { left: 7, operator: '×', right: 8, answer: 56 },
+          given: '55',
+          outcome: 'wrong',
+        },
+        {
+          equation: { left: 7, operator: '×', right: 8, answer: 56 },
+          given: '56',
+          outcome: 'correct',
+        },
+      ],
     });
   });
 
@@ -178,6 +222,7 @@ describe('useGame', () => {
       score: 0,
       attempts: 0,
       bestStreak: 0,
+      history: [],
     });
   });
 
