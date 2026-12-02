@@ -19,9 +19,9 @@ export function Menu({
       <div className="text-center">
         <div
           aria-hidden="true"
-          className="mx-auto flex size-16 items-center justify-center rounded-2xl bg-indigo-600 text-3xl shadow-lg shadow-indigo-300/50 dark:bg-indigo-500 dark:shadow-indigo-900/50"
+          className="mx-auto flex size-16 items-center justify-center rounded-2xl bg-indigo-600 text-3xl text-white shadow-lg shadow-indigo-300/50 dark:bg-indigo-500 dark:shadow-indigo-900/50"
         >
-          ➕
+          +
         </div>
         <p className="mt-4 text-sm font-bold tracking-[0.2em] text-indigo-600 uppercase dark:text-indigo-400">
           60-second arithmetic
