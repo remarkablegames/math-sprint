@@ -1,5 +1,6 @@
 import type { Difficulty } from 'src/types/game';
 import { DIFFICULTIES } from 'src/utils/equation';
+import { focus, open, select } from 'websfx';
 
 interface MenuProps {
   bestScore: number;
@@ -52,7 +53,11 @@ export function Menu({
                 }`}
                 key={id}
                 onClick={() => {
+                  select();
                   onSelectDifficulty(id);
+                }}
+                onMouseEnter={() => {
+                  focus();
                 }}
                 type="button"
               >
@@ -77,7 +82,13 @@ export function Menu({
 
       <button
         className="mt-3 flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-6 py-4 text-base font-bold text-white shadow-lg shadow-indigo-300/50 transition hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 active:scale-[0.99] dark:bg-indigo-500 dark:shadow-indigo-900/40 dark:hover:bg-indigo-400"
-        onClick={onStart}
+        onClick={() => {
+          open();
+          onStart();
+        }}
+        onMouseEnter={() => {
+          focus();
+        }}
         type="button"
       >
         Start

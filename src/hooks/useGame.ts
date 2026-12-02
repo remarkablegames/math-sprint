@@ -9,6 +9,7 @@ import type {
   GameResult,
 } from 'src/types/game';
 import { generateEquation } from 'src/utils/equation';
+import { cancel, error, notification } from 'websfx';
 
 interface UseGameOptions {
   difficulty: Difficulty;
@@ -100,6 +101,7 @@ export function useGame({
   }
 
   function handleCorrect(value: string) {
+    notification();
     const nextStreak = streak + 1;
 
     recordEquation(value, 'correct');
@@ -112,6 +114,7 @@ export function useGame({
   }
 
   function handleMiss(value: string) {
+    error({ volume: 0.3 });
     recordEquation(value, 'wrong');
     setAttempts((currentAttempts) => currentAttempts + 1);
     setStreak(0);
@@ -150,6 +153,7 @@ export function useGame({
   }
 
   function skip() {
+    cancel();
     recordEquation('', 'skipped');
     setStreak(0);
     setFeedback(null);

@@ -1,3 +1,5 @@
+import { cancel, focus, reaction, type } from 'websfx';
+
 const DIGITS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
 
 const BUTTON_CLASS =
@@ -25,7 +27,11 @@ export function Keypad({
           className={DIGIT_CLASS}
           key={digit}
           onClick={() => {
+            type();
             onDigit(digit);
+          }}
+          onMouseEnter={() => {
+            focus();
           }}
           type="button"
         >
@@ -37,7 +43,13 @@ export function Keypad({
         aria-label="Delete last digit"
         className={DIGIT_CLASS}
         disabled={!canBackspace}
-        onClick={onBackspace}
+        onClick={() => {
+          reaction();
+          onBackspace();
+        }}
+        onMouseEnter={() => {
+          focus();
+        }}
         type="button"
       >
         ⌫
@@ -46,7 +58,11 @@ export function Keypad({
       <button
         className={DIGIT_CLASS}
         onClick={() => {
+          type();
           onDigit('0');
+        }}
+        onMouseEnter={() => {
+          focus();
         }}
         type="button"
       >
@@ -56,7 +72,13 @@ export function Keypad({
       <button
         aria-label="Skip equation"
         className={`${BUTTON_CLASS} text-sm text-slate-500 dark:text-slate-300`}
-        onClick={onSkip}
+        onClick={() => {
+          cancel();
+          onSkip();
+        }}
+        onMouseEnter={() => {
+          focus();
+        }}
         type="button"
       >
         Skip

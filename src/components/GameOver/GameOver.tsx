@@ -1,4 +1,5 @@
 import type { Difficulty, EquationOutcome, GameResult } from 'src/types/game';
+import { click, focus, select } from 'websfx';
 
 const OUTCOME_CONTENT: Record<
   EquationOutcome,
@@ -158,14 +159,26 @@ export function GameOver({
       <div className="mt-5 space-y-2">
         <button
           className="w-full cursor-pointer rounded-2xl bg-indigo-600 px-6 py-3.5 text-base font-bold text-white shadow-lg shadow-indigo-300/50 transition hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 active:scale-[0.99] dark:bg-indigo-500 dark:shadow-indigo-900/40 dark:hover:bg-indigo-400"
-          onClick={onPlayAgain}
+          onClick={() => {
+            select();
+            onPlayAgain();
+          }}
+          onMouseEnter={() => {
+            focus();
+          }}
           type="button"
         >
           Play again
         </button>
         <button
           className="w-full cursor-pointer rounded-2xl border border-slate-200 bg-white px-6 py-3.5 text-base font-bold text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 active:scale-[0.99] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-indigo-500 dark:hover:bg-slate-700"
-          onClick={onChangeDifficulty}
+          onClick={() => {
+            click();
+            onChangeDifficulty();
+          }}
+          onMouseEnter={() => {
+            focus();
+          }}
           type="button"
         >
           Change difficulty

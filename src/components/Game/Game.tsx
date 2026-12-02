@@ -6,6 +6,7 @@ import {
 import { useGame } from 'src/hooks/useGame';
 import type { Difficulty, GameResult } from 'src/types/game';
 import { formatTime } from 'src/utils/formatTime';
+import { cancel, focus } from 'websfx';
 
 import { Equation } from '../Equation';
 import { Keypad } from '../Keypad';
@@ -81,7 +82,13 @@ export function Game({ difficulty, onFinish, onQuit }: GameProps) {
         <button
           aria-label="Quit game"
           className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-white text-lg text-slate-600 transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 active:scale-95 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-rose-500 dark:hover:bg-rose-950/40 dark:hover:text-rose-400"
-          onClick={onQuit}
+          onClick={() => {
+            cancel();
+            onQuit();
+          }}
+          onMouseEnter={() => {
+            focus();
+          }}
           type="button"
         >
           <span aria-hidden="true">←</span>
