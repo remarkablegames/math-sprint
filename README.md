@@ -22,11 +22,16 @@ Or download for desktop:
 
 ## How to Play
 
-- Choose a difficulty: Easy adds and subtracts to 20, Medium adds times tables to 10, and Hard includes all four operations.
-- Solve as many equations as you can in 60 seconds.
-- Type with your keyboard or tap the on-screen keypad. A correct answer advances automatically.
-- A wrong answer starts a new equation and resets your streak. Use **Skip** if you want to move on.
-- Your personal best is saved in your browser for each difficulty.
+- Choose a difficulty:
+  - **Easy** adds and subtracts to 20
+  - **Medium** adds times tables to 10
+  - **Hard** includes all 4 operations
+- Solve as many equations as you can in 60 seconds
+- Type with your keyboard or tap the on-screen keypad
+  - A correct answer advances automatically
+  - A wrong answer starts a new equation and resets your streak
+  - Use **Skip** if you want to pass
+- Your personal best score is saved in your browser for each difficulty
 
 ## Prerequisites
 
