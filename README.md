@@ -2,13 +2,13 @@
   <img src="public/logo.svg" width="100" alt="Math Sprint">
 </p>
 
-# math-sprint
+# Math Sprint
 
 [![build](https://github.com/remarkablegames/math-sprint/actions/workflows/build.yml/badge.svg)](https://github.com/remarkablegames/math-sprint/actions/workflows/build.yml)
 [![test](https://github.com/remarkablegames/math-sprint/actions/workflows/test.yml/badge.svg)](https://github.com/remarkablegames/math-sprint/actions/workflows/test.yml)
 [![codecov](https://codecov.io/gh/remarkablegames/math-sprint/graph/badge.svg?token=DEr2eVeqdz)](https://codecov.io/gh/remarkablegames/math-sprint)
 
-⚡ Math Sprint
+➕ **Math Sprint** is an educational game where you solve equations against the clock. Sharpen your skills, build your streak, and see how many problems you can answer before time runs out.
 
 Play in your browser:
 
