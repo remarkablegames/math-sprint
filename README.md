@@ -1,24 +1,24 @@
 <p align="center">
-  <img src="public/logo.svg" width="100" alt="Vite React Tailwind Template">
+  <img src="public/logo.svg" width="100" alt="Math Sprint">
 </p>
 
-# vite-react-tailwind-template
+# math-sprint
 
-[![build](https://github.com/remarkablegames/vite-react-tailwind-template/actions/workflows/build.yml/badge.svg)](https://github.com/remarkablegames/vite-react-tailwind-template/actions/workflows/build.yml)
-[![test](https://github.com/remarkablegames/vite-react-tailwind-template/actions/workflows/test.yml/badge.svg)](https://github.com/remarkablegames/vite-react-tailwind-template/actions/workflows/test.yml)
-[![codecov](https://codecov.io/gh/remarkablegames/vite-react-tailwind-template/graph/badge.svg?token=DEr2eVeqdz)](https://codecov.io/gh/remarkablegames/vite-react-tailwind-template)
+[![build](https://github.com/remarkablegames/math-sprint/actions/workflows/build.yml/badge.svg)](https://github.com/remarkablegames/math-sprint/actions/workflows/build.yml)
+[![test](https://github.com/remarkablegames/math-sprint/actions/workflows/test.yml/badge.svg)](https://github.com/remarkablegames/math-sprint/actions/workflows/test.yml)
+[![codecov](https://codecov.io/gh/remarkablegames/math-sprint/graph/badge.svg?token=DEr2eVeqdz)](https://codecov.io/gh/remarkablegames/math-sprint)
 
-⚡ Vite React Tailwind Template
+⚡ Math Sprint
 
 Play in your browser:
 
-- [remarkablegames](https://remarkablegames.org/vite-react-tailwind-template/)
+- [remarkablegames](https://remarkablegames.org/math-sprint/)
 
 Or download for desktop:
 
-- [Windows](https://github.com/remarkablegames/vite-react-tailwind-template/releases/latest/download/windows.zip)
-- [macOS](https://github.com/remarkablegames/vite-react-tailwind-template/releases/latest/download/macos.zip)
-- [Linux](https://github.com/remarkablegames/vite-react-tailwind-template/releases/latest/download/linux.zip)
+- [Windows](https://github.com/remarkablegames/math-sprint/releases/latest/download/windows.zip)
+- [macOS](https://github.com/remarkablegames/math-sprint/releases/latest/download/macos.zip)
+- [Linux](https://github.com/remarkablegames/math-sprint/releases/latest/download/linux.zip)
 
 ## Prerequisites
 
@@ -33,8 +33,8 @@ brew install nvm
 Clone the repository:
 
 ```sh
-git clone https://github.com/remarkablegames/vite-react-tailwind-template.git
-cd vite-react-tailwind-template
+git clone https://github.com/remarkablegames/math-sprint.git
+cd math-sprint
 ```
 
 Install the dependencies:
