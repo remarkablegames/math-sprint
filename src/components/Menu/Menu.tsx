@@ -23,14 +23,14 @@ export function Menu({
         >
           ➕
         </div>
-        <p className="mt-4 text-xs font-bold tracking-[0.2em] text-indigo-600 uppercase dark:text-indigo-400">
+        <p className="mt-4 text-sm font-bold tracking-[0.2em] text-indigo-600 uppercase dark:text-indigo-400">
           60-second arithmetic
         </p>
         <h1 className="mt-2 text-4xl font-black tracking-tight text-slate-900 sm:text-5xl dark:text-white">
           Math Sprint
         </h1>
-        <p className="mx-auto mt-3 max-w-sm text-sm leading-6 text-slate-600 dark:text-slate-400">
-          Solve as many equations as you can before the clock runs out.
+        <p className="text-md mx-auto mt-3 leading-6 text-slate-600 dark:text-slate-400">
+          Solve as many equations as you can before time runs out.
         </p>
       </div>
 
@@ -57,7 +57,7 @@ export function Menu({
                 type="button"
               >
                 <span className="block text-sm font-bold">{label}</span>
-                <span className="mt-1 block text-xs leading-4 opacity-80">
+                <span className="mt-1 block text-sm leading-4 opacity-80">
                   {description}
                 </span>
               </button>
@@ -84,7 +84,7 @@ export function Menu({
         <span aria-hidden="true">→</span>
       </button>
 
-      <p className="mt-4 text-center text-xs leading-5 text-slate-500 dark:text-slate-400">
+      <p className="mt-4 text-center text-sm leading-5 text-slate-500 dark:text-slate-400">
         Type or tap your answer. Correct answers advance automatically.
       </p>
     </main>

@@ -172,7 +172,7 @@ export function Game({ difficulty, onFinish, onQuit }: GameProps) {
         </div>
 
         <p
-          className={`mt-2 min-h-5 text-xs font-semibold ${feedbackContent.className}`}
+          className={`mt-2 min-h-5 text-sm font-semibold ${feedbackContent.className}`}
           id="answer-feedback"
           role="status"
         >
