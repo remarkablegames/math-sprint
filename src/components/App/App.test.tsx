@@ -5,7 +5,7 @@ import {
   render,
   screen,
 } from '@testing-library/react';
-import { BEST_SCORES_STORAGE_KEY } from 'src/utils/highScores';
+import { LOCAL_STORAGE_KEY } from 'src/utils/highScores';
 
 import { App } from '.';
 
@@ -38,7 +38,7 @@ afterEach(() => {
 describe('App', () => {
   it('shows the stored personal best on the menu', () => {
     localStorage.setItem(
-      BEST_SCORES_STORAGE_KEY,
+      LOCAL_STORAGE_KEY,
       JSON.stringify({ easy: 7, medium: 0, hard: 0 }),
     );
 
@@ -90,9 +90,9 @@ describe('App', () => {
       screen.getByRole('heading', { name: /time's up/i }),
     ).toBeInTheDocument();
     expect(screen.getByText('✨ New personal best!')).toBeInTheDocument();
-    expect(
-      JSON.parse(localStorage.getItem(BEST_SCORES_STORAGE_KEY) ?? '{}'),
-    ).toEqual({ easy: 1, medium: 0, hard: 0 });
+    expect(JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) ?? '{}')).toEqual(
+      { highScores: { easy: 1, medium: 0, hard: 0 } },
+    );
 
     fireEvent.click(screen.getByRole('button', { name: 'Play again' }));
 
@@ -108,7 +108,7 @@ describe('App', () => {
 
   it('keeps an existing personal best and changes difficulty', () => {
     localStorage.setItem(
-      BEST_SCORES_STORAGE_KEY,
+      LOCAL_STORAGE_KEY,
       JSON.stringify({ easy: 10, medium: 0, hard: 0 }),
     );
 
@@ -121,9 +121,9 @@ describe('App', () => {
 
     expect(screen.getByText('Personal best: 10')).toBeInTheDocument();
     expect(screen.queryByText('✨ New personal best!')).not.toBeInTheDocument();
-    expect(
-      JSON.parse(localStorage.getItem(BEST_SCORES_STORAGE_KEY) ?? '{}'),
-    ).toEqual({ easy: 10, medium: 0, hard: 0 });
+    expect(JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) ?? '{}')).toEqual(
+      { easy: 10, medium: 0, hard: 0 },
+    );
 
     fireEvent.click(screen.getByRole('button', { name: 'Change difficulty' }));
 

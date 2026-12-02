@@ -1,34 +1,40 @@
-import type { BestScores, Difficulty } from 'src/types/game';
+import type { Difficulty, HighScores } from 'src/types/game';
 
-export const BEST_SCORES_STORAGE_KEY = 'math-sprint:best-scores';
+export const LOCAL_STORAGE_KEY = 'org.remarkablegames.math-sprint';
 
-function emptyBestScores(): BestScores {
+function emptyHighScores(): HighScores {
   return { easy: 0, medium: 0, hard: 0 };
 }
 
-export function loadBestScores(): BestScores {
+export function loadHighScores(): HighScores {
   try {
-    const stored = localStorage.getItem(BEST_SCORES_STORAGE_KEY);
+    const stored = localStorage.getItem(LOCAL_STORAGE_KEY);
 
     if (!stored) {
-      return emptyBestScores();
+      return emptyHighScores();
     }
 
-    const parsed = JSON.parse(stored) as Partial<Record<Difficulty, unknown>>;
+    const parsed = JSON.parse(stored) as {
+      highScores?: Partial<Record<Difficulty, unknown>>;
+    } | null;
+
+    const scores = (parsed?.highScores ?? parsed ?? {}) as Partial<
+      Record<Difficulty, unknown>
+    >;
 
     return {
-      easy: typeof parsed.easy === 'number' ? parsed.easy : 0,
-      medium: typeof parsed.medium === 'number' ? parsed.medium : 0,
-      hard: typeof parsed.hard === 'number' ? parsed.hard : 0,
+      easy: typeof scores.easy === 'number' ? scores.easy : 0,
+      medium: typeof scores.medium === 'number' ? scores.medium : 0,
+      hard: typeof scores.hard === 'number' ? scores.hard : 0,
     };
   } catch {
-    return emptyBestScores();
+    return emptyHighScores();
   }
 }
 
-export function saveBestScores(bestScores: BestScores): void {
+export function saveHighScores(highScores: HighScores): void {
   try {
-    localStorage.setItem(BEST_SCORES_STORAGE_KEY, JSON.stringify(bestScores));
+    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify({ highScores }));
   } catch {
     // Storage can be unavailable (private browsing, full quota). The game
     // still works, but the personal best will not persist.

@@ -15,7 +15,7 @@ export interface DifficultyOption {
   description: string;
 }
 
-export interface BestScores {
+export interface HighScores {
   easy: number;
   medium: number;
   hard: number;

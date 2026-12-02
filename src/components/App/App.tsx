@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { Game } from 'src/components/Game';
 import { GameOver } from 'src/components/GameOver';
 import { Menu } from 'src/components/Menu';
-import type { BestScores, Difficulty, GameResult } from 'src/types/game';
-import { loadBestScores, saveBestScores } from 'src/utils/highScores';
+import type { Difficulty, GameResult, HighScores } from 'src/types/game';
+import { loadHighScores, saveHighScores } from 'src/utils/highScores';
 
 type Screen =
   | { name: 'menu'; difficulty: Difficulty }
@@ -16,23 +16,23 @@ type Screen =
     };
 
 export function App() {
-  const [bestScores, setBestScores] = useState<BestScores>(loadBestScores);
+  const [highScores, setHighScores] = useState<HighScores>(loadHighScores);
   const [screen, setScreen] = useState<Screen>({
     name: 'menu',
     difficulty: 'easy',
   });
 
   function finishGame(difficulty: Difficulty, result: GameResult) {
-    const isNewBest = result.score > bestScores[difficulty];
+    const isNewBest = result.score > highScores[difficulty];
 
     if (isNewBest) {
-      const nextBestScores = {
-        ...bestScores,
+      const nextHighScores = {
+        ...highScores,
         [difficulty]: result.score,
       };
 
-      setBestScores(nextBestScores);
-      saveBestScores(nextBestScores);
+      setHighScores(nextHighScores);
+      saveHighScores(nextHighScores);
     }
 
     setScreen({ name: 'over', difficulty, result, isNewBest });
@@ -51,7 +51,7 @@ export function App() {
 
       {screen.name === 'menu' && (
         <Menu
-          bestScore={bestScores[screen.difficulty]}
+          bestScore={highScores[screen.difficulty]}
           difficulty={screen.difficulty}
           onSelectDifficulty={(difficulty) => {
             setScreen({ name: 'menu', difficulty });
@@ -76,7 +76,7 @@ export function App() {
 
       {screen.name === 'over' && (
         <GameOver
-          bestScore={bestScores[screen.difficulty]}
+          bestScore={highScores[screen.difficulty]}
           difficulty={screen.difficulty}
           isNewBest={screen.isNewBest}
           onChangeDifficulty={() => {
