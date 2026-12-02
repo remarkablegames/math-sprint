@@ -1,0 +1,3 @@
+export const GAME_DURATION_SECONDS = 60;
+
+export const LOW_TIME_THRESHOLD_SECONDS = 10;

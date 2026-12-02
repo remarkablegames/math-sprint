@@ -20,6 +20,14 @@ Or download for desktop:
 - [macOS](https://github.com/remarkablegames/math-sprint/releases/latest/download/macos.zip)
 - [Linux](https://github.com/remarkablegames/math-sprint/releases/latest/download/linux.zip)
 
+## How to Play
+
+- Choose a difficulty: Easy adds and subtracts to 20, Medium adds times tables to 10, and Hard includes all four operations.
+- Solve as many equations as you can in 60 seconds.
+- Type with your keyboard or tap the on-screen keypad. A correct answer advances automatically.
+- A wrong answer starts a new equation and resets your streak. Use **Skip** if you want to move on.
+- Your personal best is saved in your browser for each difficulty.
+
 ## Prerequisites
 
 [nvm](https://github.com/nvm-sh/nvm#installing-and-updating):
