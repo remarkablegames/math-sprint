@@ -6,7 +6,7 @@
 
 [![build](https://github.com/remarkablegames/math-sprint/actions/workflows/build.yml/badge.svg)](https://github.com/remarkablegames/math-sprint/actions/workflows/build.yml)
 [![test](https://github.com/remarkablegames/math-sprint/actions/workflows/test.yml/badge.svg)](https://github.com/remarkablegames/math-sprint/actions/workflows/test.yml)
-[![codecov](https://codecov.io/gh/remarkablegames/math-sprint/graph/badge.svg?token=DEr2eVeqdz)](https://codecov.io/gh/remarkablegames/math-sprint)
+[![codecov](https://codecov.io/gh/remarkablegames/math-sprint/graph/badge.svg?token=Em97xLATrz)](https://codecov.io/gh/remarkablegames/math-sprint)
 
 ➕ **Math Sprint** is an educational game where you solve equations against the clock. Sharpen your skills, build your streak, and see how many problems you can answer before time runs out.
 
