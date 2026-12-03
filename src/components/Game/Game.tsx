@@ -94,7 +94,7 @@ export function Game({ difficulty, onFinish, onQuit }: GameProps) {
 
         <div className="grid flex-1 grid-cols-3 gap-1.5 text-center">
           <div className="rounded-xl bg-slate-50 px-1 py-1.5 dark:bg-slate-800/70">
-            <span className="block text-[0.6rem] font-bold tracking-widest text-slate-400 uppercase dark:text-slate-500">
+            <span className="block text-sm font-bold tracking-widest text-slate-400 uppercase dark:text-slate-500">
               Score
             </span>
             <span
@@ -105,7 +105,7 @@ export function Game({ difficulty, onFinish, onQuit }: GameProps) {
             </span>
           </div>
           <div className="rounded-xl bg-slate-50 px-1 py-1.5 dark:bg-slate-800/70">
-            <span className="block text-[0.6rem] font-bold tracking-widest text-slate-400 uppercase dark:text-slate-500">
+            <span className="block text-sm font-bold tracking-widest text-slate-400 uppercase dark:text-slate-500">
               Streak
             </span>
             <span
@@ -116,7 +116,7 @@ export function Game({ difficulty, onFinish, onQuit }: GameProps) {
             </span>
           </div>
           <div className="rounded-xl bg-slate-50 px-1 py-1.5 dark:bg-slate-800/70">
-            <span className="block text-[0.6rem] font-bold tracking-widest text-slate-400 uppercase dark:text-slate-500">
+            <span className="block text-sm font-bold tracking-widest text-slate-400 uppercase dark:text-slate-500">
               Time
             </span>
             <span
@@ -147,7 +147,7 @@ export function Game({ difficulty, onFinish, onQuit }: GameProps) {
       </div>
 
       <section className="mt-3 rounded-3xl border border-slate-200 bg-white/80 px-4 py-5 text-center shadow-sm dark:border-slate-700 dark:bg-slate-800/60">
-        <p className="text-[0.65rem] font-bold tracking-[0.2em] text-indigo-500 uppercase dark:text-indigo-400">
+        <p className="text-sm font-bold tracking-[0.2em] text-indigo-500 uppercase dark:text-indigo-400">
           {difficulty} sprint
         </p>
 
@@ -194,7 +194,7 @@ export function Game({ difficulty, onFinish, onQuit }: GameProps) {
         />
       </div>
 
-      <p className="mt-3 hidden text-center text-[0.65rem] text-slate-400 sm:block dark:text-slate-500">
+      <p className="mt-3 hidden text-center text-sm text-slate-400 sm:block dark:text-slate-500">
         Use your keyboard or tap the keypad
       </p>
     </main>

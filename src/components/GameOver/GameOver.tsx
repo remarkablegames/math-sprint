@@ -62,7 +62,7 @@ export function GameOver({
       </p>
 
       <div className="mt-6 rounded-3xl bg-indigo-600 p-5 text-white shadow-lg shadow-indigo-300/50 dark:bg-indigo-500 dark:shadow-indigo-900/40">
-        <p className="text-[0.65rem] font-bold tracking-[0.25em] text-indigo-100 uppercase">
+        <p className="text-sm font-bold tracking-[0.25em] text-indigo-100 uppercase">
           Score
         </p>
         <p className="mt-1 text-6xl font-black tabular-nums">{result.score}</p>
@@ -79,7 +79,7 @@ export function GameOver({
 
       <dl className="mt-3 grid grid-cols-3 gap-2">
         <div className="rounded-2xl bg-slate-50 p-3 dark:bg-slate-800/70">
-          <dt className="text-[0.6rem] font-bold tracking-widest text-slate-400 uppercase dark:text-slate-500">
+          <dt className="text-sm font-bold tracking-widest text-slate-400 uppercase dark:text-slate-500">
             Accuracy
           </dt>
           <dd className="mt-1 text-lg font-black text-slate-900 tabular-nums dark:text-white">
@@ -87,15 +87,15 @@ export function GameOver({
           </dd>
         </div>
         <div className="rounded-2xl bg-slate-50 p-3 dark:bg-slate-800/70">
-          <dt className="text-[0.6rem] font-bold tracking-widest text-slate-400 uppercase dark:text-slate-500">
-            Best streak
+          <dt className="text-sm font-bold tracking-widest text-slate-400 uppercase dark:text-slate-500">
+            Streak
           </dt>
           <dd className="mt-1 text-lg font-black text-slate-900 tabular-nums dark:text-white">
             {result.bestStreak}
           </dd>
         </div>
         <div className="rounded-2xl bg-slate-50 p-3 dark:bg-slate-800/70">
-          <dt className="text-[0.6rem] font-bold tracking-widest text-slate-400 uppercase dark:text-slate-500">
+          <dt className="text-sm font-bold tracking-widest text-slate-400 uppercase dark:text-slate-500">
             Difficulty
           </dt>
           <dd className="mt-1 text-lg font-black text-slate-900 capitalize dark:text-white">
