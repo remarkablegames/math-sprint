@@ -1,5 +1,5 @@
 import { Button } from 'src/components/Button';
-import { cancel, deselect, reaction } from 'websfx';
+import { cancel, reaction } from 'websfx';
 
 const DIGITS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
 
@@ -28,7 +28,6 @@ export function Keypad({
           className={DIGIT_CLASS}
           key={digit}
           onClick={() => {
-            deselect();
             onDigit(digit);
           }}
         >
@@ -53,7 +52,6 @@ export function Keypad({
         variant="keypad"
         className={DIGIT_CLASS}
         onClick={() => {
-          deselect();
           onDigit('0');
         }}
       >

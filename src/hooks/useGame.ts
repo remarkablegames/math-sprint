@@ -176,7 +176,9 @@ export function useGame({
   function changeInput(value: string) {
     setFeedback(null);
     const cleaned = value.replace(/\D/g, '');
-    if (cleaned) deselect();
+    if (cleaned) {
+      deselect();
+    }
     checkAnswer(cleaned);
   }
 
