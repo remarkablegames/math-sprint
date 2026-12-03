@@ -3,10 +3,9 @@ import { cancel, deselect, reaction } from 'websfx';
 
 const DIGITS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
 
-const BUTTON_CLASS =
-  'flex h-12 cursor-pointer touch-manipulation select-none items-center justify-center rounded-2xl border border-slate-200 bg-white font-bold text-slate-800 shadow-sm transition hover:border-indigo-300 hover:bg-indigo-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 active:scale-95 disabled:pointer-events-none disabled:opacity-40 sm:h-14 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:hover:border-indigo-500 dark:hover:bg-slate-700';
-
-const DIGIT_CLASS = `${BUTTON_CLASS} text-xl`;
+const DIGIT_CLASS =
+  'flex h-12 items-center justify-center font-bold text-xl sm:h-14';
+const SKIP_CLASS = `${DIGIT_CLASS} text-sm text-slate-500 dark:text-slate-300`;
 
 interface KeypadProps {
   canBackspace: boolean;
@@ -25,6 +24,7 @@ export function Keypad({
     <div className="grid grid-cols-3 gap-2">
       {DIGITS.map((digit) => (
         <Button
+          variant="keypad"
           className={DIGIT_CLASS}
           key={digit}
           onClick={() => {
@@ -37,6 +37,7 @@ export function Keypad({
       ))}
 
       <Button
+        variant="keypad"
         aria-label="Delete last digit"
         className={DIGIT_CLASS}
         disabled={!canBackspace}
@@ -49,6 +50,7 @@ export function Keypad({
       </Button>
 
       <Button
+        variant="keypad"
         className={DIGIT_CLASS}
         onClick={() => {
           deselect();
@@ -59,8 +61,9 @@ export function Keypad({
       </Button>
 
       <Button
+        variant="keypad"
         aria-label="Skip equation"
-        className={`${BUTTON_CLASS} text-sm text-slate-500 dark:text-slate-300`}
+        className={SKIP_CLASS}
         onClick={() => {
           cancel();
           onSkip();

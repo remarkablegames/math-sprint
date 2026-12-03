@@ -49,11 +49,12 @@ export function Menu({
             return (
               <Button
                 aria-pressed={isSelected}
-                className={`cursor-pointer rounded-2xl border p-3 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 active:scale-[0.98] ${
+                variant="segmented"
+                className={
                   isSelected
                     ? 'border-indigo-600 bg-indigo-600 text-white shadow-lg shadow-indigo-300/40 dark:border-indigo-400 dark:bg-indigo-500 dark:shadow-indigo-900/40'
                     : 'border-slate-200 bg-white text-slate-900 hover:border-indigo-300 hover:bg-indigo-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-indigo-500 dark:hover:bg-slate-700'
-                }`}
+                }
                 key={id}
                 onClick={() => {
                   beep({ volume: 0.7 });
