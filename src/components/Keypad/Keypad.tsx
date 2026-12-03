@@ -1,4 +1,5 @@
-import { cancel, focus, reaction, type } from 'websfx';
+import { Button } from 'src/components/Button';
+import { cancel, reaction, type } from 'websfx';
 
 const DIGITS = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
 
@@ -23,23 +24,19 @@ export function Keypad({
   return (
     <div className="grid grid-cols-3 gap-2">
       {DIGITS.map((digit) => (
-        <button
+        <Button
           className={DIGIT_CLASS}
           key={digit}
           onClick={() => {
             type();
             onDigit(digit);
           }}
-          onMouseEnter={() => {
-            focus();
-          }}
-          type="button"
         >
           {digit}
-        </button>
+        </Button>
       ))}
 
-      <button
+      <Button
         aria-label="Delete last digit"
         className={DIGIT_CLASS}
         disabled={!canBackspace}
@@ -47,42 +44,30 @@ export function Keypad({
           reaction();
           onBackspace();
         }}
-        onMouseEnter={() => {
-          focus();
-        }}
-        type="button"
       >
         ⌫
-      </button>
+      </Button>
 
-      <button
+      <Button
         className={DIGIT_CLASS}
         onClick={() => {
           type();
           onDigit('0');
         }}
-        onMouseEnter={() => {
-          focus();
-        }}
-        type="button"
       >
         0
-      </button>
+      </Button>
 
-      <button
+      <Button
         aria-label="Skip equation"
         className={`${BUTTON_CLASS} text-sm text-slate-500 dark:text-slate-300`}
         onClick={() => {
           cancel();
           onSkip();
         }}
-        onMouseEnter={() => {
-          focus();
-        }}
-        type="button"
       >
         Skip
-      </button>
+      </Button>
     </div>
   );
 }

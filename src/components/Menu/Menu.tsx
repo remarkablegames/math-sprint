@@ -1,6 +1,7 @@
+import { Button } from 'src/components/Button';
 import type { Difficulty } from 'src/types/game';
 import { DIFFICULTIES } from 'src/utils/equation';
-import { focus, open, select } from 'websfx';
+import { open, select } from 'websfx';
 
 interface MenuProps {
   bestScore: number;
@@ -44,7 +45,7 @@ export function Menu({
             const isSelected = id === difficulty;
 
             return (
-              <button
+              <Button
                 aria-pressed={isSelected}
                 className={`cursor-pointer rounded-2xl border p-3 text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 active:scale-[0.98] ${
                   isSelected
@@ -56,16 +57,12 @@ export function Menu({
                   select();
                   onSelectDifficulty(id);
                 }}
-                onMouseEnter={() => {
-                  focus();
-                }}
-                type="button"
               >
                 <span className="block text-sm font-bold">{label}</span>
                 <span className="mt-1 block text-sm leading-4 opacity-80">
                   {description}
                 </span>
-              </button>
+              </Button>
             );
           })}
         </div>
@@ -80,20 +77,17 @@ export function Menu({
         </span>
       </div>
 
-      <button
-        className="mt-3 flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-indigo-600 px-6 py-4 text-base font-bold text-white shadow-lg shadow-indigo-300/50 transition hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 active:scale-[0.99] dark:bg-indigo-500 dark:shadow-indigo-900/40 dark:hover:bg-indigo-400"
+      <Button
+        variant="primary"
+        className="mt-3 flex w-full items-center justify-center gap-2 px-6 py-4 text-base font-bold"
         onClick={() => {
           open();
           onStart();
         }}
-        onMouseEnter={() => {
-          focus();
-        }}
-        type="button"
       >
         Start
         <span aria-hidden="true">→</span>
-      </button>
+      </Button>
 
       <p className="mt-4 text-center text-sm leading-5 text-slate-500 dark:text-slate-400">
         Type or tap your answer. Correct answers advance automatically.

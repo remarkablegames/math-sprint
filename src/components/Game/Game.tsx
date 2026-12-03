@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { Button } from 'src/components/Button';
 import {
   GAME_DURATION_SECONDS,
   LOW_TIME_THRESHOLD_SECONDS,
@@ -6,7 +7,7 @@ import {
 import { useGame } from 'src/hooks/useGame';
 import type { Difficulty, GameResult } from 'src/types/game';
 import { formatTime } from 'src/utils/formatTime';
-import { cancel, focus } from 'websfx';
+import { cancel } from 'websfx';
 
 import { Equation } from '../Equation';
 import { Keypad } from '../Keypad';
@@ -79,20 +80,17 @@ export function Game({ difficulty, onFinish, onQuit }: GameProps) {
     <main className="w-full max-w-md rounded-3xl border border-white/80 bg-white/90 p-4 shadow-2xl shadow-indigo-200/50 backdrop-blur sm:p-6 dark:border-slate-700/80 dark:bg-slate-900/90 dark:shadow-black/30">
       <h1 className="sr-only">Math Sprint</h1>
       <header className="flex items-center gap-2">
-        <button
+        <Button
+          variant="danger"
+          className="flex size-11 shrink-0 items-center justify-center text-lg"
           aria-label="Quit game"
-          className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-white text-lg text-slate-600 transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 active:scale-95 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-rose-500 dark:hover:bg-rose-950/40 dark:hover:text-rose-400"
           onClick={() => {
             cancel();
             onQuit();
           }}
-          onMouseEnter={() => {
-            focus();
-          }}
-          type="button"
         >
           <span aria-hidden="true">←</span>
-        </button>
+        </Button>
 
         <div className="grid flex-1 grid-cols-3 gap-1.5 text-center">
           <div className="rounded-xl bg-slate-50 px-1 py-1.5 dark:bg-slate-800/70">
