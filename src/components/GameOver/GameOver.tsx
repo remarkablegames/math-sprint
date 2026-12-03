@@ -108,7 +108,7 @@ export function GameOver({
         <summary
           className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 text-sm font-bold text-slate-700 transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-slate-200 dark:hover:bg-slate-700/60 [&::-webkit-details-marker]:hidden"
           onClick={() => {
-            open();
+            open({ volume: 0.5 });
           }}
           onMouseEnter={() => {
             hover();
