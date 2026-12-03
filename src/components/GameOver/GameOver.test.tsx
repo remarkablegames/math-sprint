@@ -1,7 +1,23 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { hover, open } from 'websfx';
 
 import { GameOver } from '.';
+
+vi.mock('websfx', () => ({
+  click: vi.fn(),
+  focus: vi.fn(),
+  hover: vi.fn(),
+  open: vi.fn(),
+  select: vi.fn(),
+}));
+
+function getReviewAnswersSummary(): HTMLElement {
+  const span = screen.getByText('Review answers');
+  const summary = span.parentElement;
+  if (!summary) throw new Error('review answers summary not found');
+  return summary;
+}
 
 describe('GameOver component', () => {
   it('shows the result summary, personal best, and answer review', () => {
@@ -76,6 +92,44 @@ describe('GameOver component', () => {
     expect(
       screen.getByText('No equations to review this round.'),
     ).toBeInTheDocument();
+  });
+
+  it('plays open sound when reviewing answers', () => {
+    render(
+      <GameOver
+        bestScore={0}
+        difficulty="easy"
+        isNewBest={false}
+        onChangeDifficulty={vi.fn()}
+        onPlayAgain={vi.fn()}
+        result={{ score: 0, attempts: 0, bestStreak: 0, history: [] }}
+      />,
+    );
+
+    const summary = getReviewAnswersSummary();
+
+    fireEvent.click(summary);
+
+    expect(vi.mocked(open)).toHaveBeenCalledTimes(1);
+  });
+
+  it('plays hover sound when hovering review answers', () => {
+    render(
+      <GameOver
+        bestScore={0}
+        difficulty="easy"
+        isNewBest={false}
+        onChangeDifficulty={vi.fn()}
+        onPlayAgain={vi.fn()}
+        result={{ score: 0, attempts: 0, bestStreak: 0, history: [] }}
+      />,
+    );
+
+    const summary = getReviewAnswersSummary();
+
+    fireEvent.mouseEnter(summary);
+
+    expect(vi.mocked(hover)).toHaveBeenCalledTimes(1);
   });
 
   it('handles play again and change difficulty', async () => {
