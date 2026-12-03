@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/logo.svg" width="100" alt="Math Sprint">
+  <img src="public/cover.jpeg" width="500" alt="Math Sprint">
 </p>
 
 # Math Sprint
