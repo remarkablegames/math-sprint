@@ -1,6 +1,6 @@
 import { Button } from 'src/components/Button';
 import type { Difficulty, EquationOutcome, GameResult } from 'src/types/game';
-import { click, hover, open, select } from 'websfx';
+import { hover, open, select } from 'websfx';
 
 const OUTCOME_CONTENT: Record<
   EquationOutcome,
@@ -180,7 +180,7 @@ export function GameOver({
           variant="secondary"
           className="w-full px-6 py-3.5 text-base font-bold text-slate-700 dark:text-slate-200"
           onClick={() => {
-            click();
+            select();
             onChangeDifficulty();
           }}
         >

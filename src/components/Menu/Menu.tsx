@@ -1,7 +1,7 @@
 import { Button } from 'src/components/Button';
 import type { Difficulty } from 'src/types/game';
 import { DIFFICULTIES } from 'src/utils/equation';
-import { open, select } from 'websfx';
+import { beep, select } from 'websfx';
 
 interface MenuProps {
   bestScore: number;
@@ -54,7 +54,7 @@ export function Menu({
                 }`}
                 key={id}
                 onClick={() => {
-                  select();
+                  beep({ volume: 0.7 });
                   onSelectDifficulty(id);
                 }}
               >
@@ -81,7 +81,7 @@ export function Menu({
         variant="primary"
         className="mt-3 flex w-full items-center justify-center gap-2 px-6 py-4 text-base font-bold"
         onClick={() => {
-          open();
+          select();
           onStart();
         }}
       >

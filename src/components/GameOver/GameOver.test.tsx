@@ -5,7 +5,6 @@ import { hover, open } from 'websfx';
 import { GameOver } from '.';
 
 vi.mock('websfx', () => ({
-  click: vi.fn(),
   focus: vi.fn(),
   hover: vi.fn(),
   open: vi.fn(),
