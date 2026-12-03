@@ -1,3 +1,4 @@
+import { twMerge } from 'tailwind-merge';
 import { focus } from 'websfx';
 
 const buttonBase =
@@ -33,7 +34,7 @@ export function Button({
     <button
       {...props}
       type="button"
-      className={`${buttonBase} ${variantClass} ${className ?? ''}`.trim()}
+      className={twMerge(buttonBase, variantClass, className)}
       onMouseEnter={() => {
         focus();
       }}

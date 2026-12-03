@@ -7,6 +7,7 @@ import {
 import { useGame } from 'src/hooks/useGame';
 import type { Difficulty, GameResult } from 'src/types/game';
 import { formatTime } from 'src/utils/formatTime';
+import { twMerge } from 'tailwind-merge';
 import { cancel } from 'websfx';
 
 import { Equation } from '../Equation';
@@ -121,11 +122,12 @@ export function Game({ difficulty, onFinish, onQuit }: GameProps) {
             </span>
             <span
               aria-label={`${String(timeLeft)} seconds remaining`}
-              className={`block text-xl font-black tabular-nums ${
+              className={twMerge(
+                'block text-xl font-black tabular-nums',
                 isLowTime
                   ? 'text-rose-600 dark:text-rose-400'
-                  : 'text-slate-900 dark:text-white'
-              }`}
+                  : 'text-slate-900 dark:text-white',
+              )}
               role="timer"
             >
               {formatTime(timeLeft)}
@@ -139,9 +141,10 @@ export function Game({ difficulty, onFinish, onQuit }: GameProps) {
         className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"
       >
         <div
-          className={`h-full rounded-full transition-[width] duration-200 ${
-            isLowTime ? 'bg-rose-500' : 'bg-indigo-500 dark:bg-indigo-400'
-          }`}
+          className={twMerge(
+            'h-full rounded-full transition-[width] duration-200',
+            isLowTime ? 'bg-rose-500' : 'bg-indigo-500 dark:bg-indigo-400',
+          )}
           style={{ width: `${String(progress)}%` }}
         />
       </div>
@@ -176,7 +179,10 @@ export function Game({ difficulty, onFinish, onQuit }: GameProps) {
         </div>
 
         <p
-          className={`mt-2 min-h-5 text-sm font-semibold ${feedbackContent.className}`}
+          className={twMerge(
+            'mt-2 min-h-5 text-sm font-semibold',
+            feedbackContent.className,
+          )}
           id="answer-feedback"
           role="status"
         >

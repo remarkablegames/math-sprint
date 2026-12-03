@@ -1,5 +1,6 @@
 import { Button } from 'src/components/Button';
 import type { Difficulty, EquationOutcome, GameResult } from 'src/types/game';
+import { twMerge } from 'tailwind-merge';
 import { hover, open, select } from 'websfx';
 
 const OUTCOME_CONTENT: Record<
@@ -67,9 +68,10 @@ export function GameOver({
         </p>
         <p className="mt-1 text-6xl font-black tabular-nums">{result.score}</p>
         <p
-          className={`mt-2 text-sm font-bold ${
-            isNewBest ? 'text-amber-300' : 'text-indigo-100'
-          }`}
+          className={twMerge(
+            'mt-2 text-sm font-bold',
+            isNewBest ? 'text-amber-300' : 'text-indigo-100',
+          )}
         >
           {isNewBest
             ? '✨ New personal best!'
@@ -154,7 +156,10 @@ export function GameOver({
                     )}
                   </div>
                   <span
-                    className={`shrink-0 rounded-full px-2.5 py-1 text-sm font-bold ${outcome.className}`}
+                    className={twMerge(
+                      'shrink-0 rounded-full px-2.5 py-1 text-sm font-bold',
+                      outcome.className,
+                    )}
                   >
                     {outcome.label}
                   </span>
