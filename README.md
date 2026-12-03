@@ -8,7 +8,7 @@
 [![test](https://github.com/remarkablegames/math-sprint/actions/workflows/test.yml/badge.svg)](https://github.com/remarkablegames/math-sprint/actions/workflows/test.yml)
 [![codecov](https://codecov.io/gh/remarkablegames/math-sprint/graph/badge.svg?token=Em97xLATrz)](https://codecov.io/gh/remarkablegames/math-sprint)
 
-➕ **Math Sprint** is an educational game where you solve equations against the clock. Sharpen your skills, build your streak, and see how many problems you can answer before time runs out.
+➕ **Math Sprint** is an educational game where you solve equations against the clock. Sharpen your arithmetic skills and build your streak. How many equations can you solve in 60 seconds?
 
 Play in your browser:
 
