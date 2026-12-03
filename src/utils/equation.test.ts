@@ -56,6 +56,16 @@ describe('generateEquation', () => {
     expect(equation.answer).toBeGreaterThan(0);
   });
 
+  it('retries hard subtraction until answer is at least 5', () => {
+    const equation = generateEquation(
+      'hard',
+      sequenceRandom(0.4, 0, 0, 0.999, 0.5),
+    );
+
+    expect(equation.operator).toBe('−');
+    expect(equation.answer).toBeGreaterThanOrEqual(5);
+  });
+
   it('generates a hard division equation with a whole-number answer', () => {
     const equation = generateEquation('hard', sequenceRandom(0.9, 0, 0));
 
@@ -81,7 +91,7 @@ describe('generateEquation', () => {
   it('keeps hard multiplication within range', () => {
     const equation = generateEquation(
       'hard',
-      sequenceRandom(0.5, 0.999, 0.999),
+      sequenceRandom(0.7, 0.999, 0.999),
     );
 
     expect(equation).toEqual({

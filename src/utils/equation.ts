@@ -5,25 +5,42 @@ import type {
   Operator,
 } from 'src/types/game';
 
+interface WeightedOperator {
+  operator: Operator;
+  weight: number;
+}
+
 interface DifficultyConfig {
-  operations: readonly Operator[];
+  operations: readonly WeightedOperator[];
   additionMax: number;
   multiplicationMax: number;
 }
 
 const DIFFICULTY_CONFIG: Record<Difficulty, DifficultyConfig> = {
   easy: {
-    operations: ['+', '−'],
+    operations: [
+      { operator: '+', weight: 1 },
+      { operator: '−', weight: 1 },
+    ],
     additionMax: 20,
     multiplicationMax: 10,
   },
   medium: {
-    operations: ['+', '−', '×'],
+    operations: [
+      { operator: '+', weight: 1 },
+      { operator: '−', weight: 1 },
+      { operator: '×', weight: 1 },
+    ],
     additionMax: 50,
     multiplicationMax: 10,
   },
   hard: {
-    operations: ['+', '−', '×', '÷'],
+    operations: [
+      { operator: '+', weight: 3 },
+      { operator: '−', weight: 3 },
+      { operator: '×', weight: 3 },
+      { operator: '÷', weight: 1 },
+    ],
     additionMax: 100,
     multiplicationMax: 12,
   },
@@ -57,7 +74,18 @@ export function generateEquation(
 ): Equation {
   const { operations, additionMax, multiplicationMax } =
     DIFFICULTY_CONFIG[difficulty];
-  const operator = operations[Math.floor(random() * operations.length)];
+  const totalWeight = operations.reduce((sum, op) => sum + op.weight, 0);
+  const pick = random() * totalWeight;
+  let cumulative = 0;
+  let operator: Operator = operations[operations.length - 1].operator;
+
+  for (const op of operations) {
+    cumulative += op.weight;
+    if (pick < cumulative) {
+      operator = op.operator;
+      break;
+    }
+  }
 
   if (operator === '+') {
     const left = randomInteger(1, additionMax, random);
@@ -67,10 +95,19 @@ export function generateEquation(
   }
 
   if (operator === '−') {
-    const left = randomInteger(2, additionMax, random);
-    const right = randomInteger(1, left - 1, random);
+    let left = randomInteger(2, additionMax, random);
+    let right = randomInteger(1, left - 1, random);
+    let answer = left - right;
+    let attempts = 0;
 
-    return { left, operator, right, answer: left - right };
+    while (difficulty === 'hard' && answer < 5 && attempts < 100) {
+      left = randomInteger(2, additionMax, random);
+      right = randomInteger(1, left - 1, random);
+      answer = left - right;
+      attempts += 1;
+    }
+
+    return { left, operator, right, answer };
   }
 
   if (operator === '×') {
