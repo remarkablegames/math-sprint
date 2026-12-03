@@ -55,7 +55,7 @@ export function GameOver({
         ⏱️
       </div>
 
-      <h1 className="mt-3 text-4xl font-black tracking-tight text-slate-900 dark:text-white">
+      <h1 className="mt-4 text-4xl font-black tracking-tight text-slate-900 dark:text-white">
         Time's up!
       </h1>
       <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
@@ -79,34 +79,34 @@ export function GameOver({
         </p>
       </div>
 
-      <dl className="mt-3 grid grid-cols-3 gap-2">
-        <div className="rounded-2xl bg-slate-50 p-3 dark:bg-slate-800/70">
-          <dt className="text-sm font-bold tracking-widest text-slate-400 uppercase dark:text-slate-500">
+      <dl className="mt-4 flex grid min-w-0 grid-cols-3 flex-wrap items-center gap-4 gap-x-4 gap-y-2 rounded-2xl bg-slate-50 p-3 dark:bg-slate-800/70">
+        <div className="flex min-w-0 flex-col items-center gap-1">
+          <dt className="text-sm font-bold text-slate-400 uppercase sm:tracking-widest dark:text-slate-500">
             Accuracy
           </dt>
-          <dd className="mt-1 text-lg font-black text-slate-900 tabular-nums dark:text-white">
+          <dd className="text-base font-black break-words whitespace-normal text-slate-900 tabular-nums dark:text-white">
             {accuracy}%
           </dd>
         </div>
-        <div className="rounded-2xl bg-slate-50 p-3 dark:bg-slate-800/70">
-          <dt className="text-sm font-bold tracking-widest text-slate-400 uppercase dark:text-slate-500">
+        <div className="flex min-w-0 flex-col items-center gap-1">
+          <dt className="text-sm font-bold text-slate-400 uppercase sm:tracking-widest dark:text-slate-500">
             Streak
           </dt>
-          <dd className="mt-1 text-lg font-black text-slate-900 tabular-nums dark:text-white">
+          <dd className="text-base font-black break-words whitespace-normal text-slate-900 tabular-nums dark:text-white">
             {result.bestStreak}
           </dd>
         </div>
-        <div className="rounded-2xl bg-slate-50 p-3 dark:bg-slate-800/70">
-          <dt className="text-sm font-bold tracking-widest text-slate-400 uppercase dark:text-slate-500">
+        <div className="flex min-w-0 flex-col items-center gap-1">
+          <dt className="text-sm font-bold text-slate-400 uppercase sm:tracking-widest dark:text-slate-500">
             Difficulty
           </dt>
-          <dd className="mt-1 text-lg font-black text-slate-900 capitalize dark:text-white">
+          <dd className="text-base font-black break-words whitespace-normal text-slate-900 capitalize dark:text-white">
             {difficulty}
           </dd>
         </div>
       </dl>
 
-      <details className="group mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/80 text-left dark:border-slate-700 dark:bg-slate-800/40">
+      <details className="group mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/80 text-left dark:border-slate-700 dark:bg-slate-800/40">
         <summary
           className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3.5 text-sm font-bold text-slate-700 transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:text-slate-200 dark:hover:bg-slate-700/60 [&::-webkit-details-marker]:hidden"
           onClick={() => {
@@ -170,7 +170,7 @@ export function GameOver({
         )}
       </details>
 
-      <div className="mt-5 space-y-2">
+      <div className="mt-4 space-y-2">
         <Button
           variant="primary"
           className="w-full px-6 py-3.5 text-base font-bold"
