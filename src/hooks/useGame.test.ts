@@ -25,9 +25,15 @@ function typeDigits(result: { current: GameController }, value: string): void {
   }
 }
 
+let originalHiddenDescriptor: PropertyDescriptor | undefined;
+
 beforeEach(() => {
   vi.useFakeTimers();
   equationIndex = 0;
+  originalHiddenDescriptor = Object.getOwnPropertyDescriptor(
+    Document.prototype,
+    'hidden',
+  );
   vi.mocked(generateEquation).mockImplementation(() => {
     const eq = equations[equationIndex];
     equationIndex = (equationIndex + 1) % equations.length;
@@ -39,6 +45,13 @@ afterEach(() => {
   vi.clearAllTimers();
   vi.useRealTimers();
   vi.restoreAllMocks();
+  if (originalHiddenDescriptor) {
+    Object.defineProperty(
+      Document.prototype,
+      'hidden',
+      originalHiddenDescriptor,
+    );
+  }
 });
 
 describe('useGame', () => {
@@ -312,5 +325,81 @@ describe('useGame', () => {
     unmount();
 
     expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it('pauses the timer when the tab is hidden', () => {
+    const onFinish = vi.fn();
+    const { result } = renderHook(() =>
+      useGame({ difficulty: 'easy', onFinish }),
+    );
+
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+    expect(result.current.timeLeft).toBe(59);
+
+    act(() => {
+      Object.defineProperty(Document.prototype, 'hidden', {
+        value: true,
+        configurable: true,
+      });
+      document.dispatchEvent(new Event('visibilitychange'));
+      vi.advanceTimersByTime(10000);
+    });
+    expect(result.current.timeLeft).toBe(59);
+  });
+
+  it('resumes the timer when the tab becomes visible again', () => {
+    const onFinish = vi.fn();
+    const { result } = renderHook(() =>
+      useGame({ difficulty: 'easy', onFinish }),
+    );
+
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+    expect(result.current.timeLeft).toBe(59);
+
+    act(() => {
+      Object.defineProperty(Document.prototype, 'hidden', {
+        value: true,
+        configurable: true,
+      });
+      document.dispatchEvent(new Event('visibilitychange'));
+      vi.advanceTimersByTime(10000);
+    });
+    expect(result.current.timeLeft).toBe(59);
+
+    act(() => {
+      Object.defineProperty(Document.prototype, 'hidden', {
+        value: false,
+        configurable: true,
+      });
+      document.dispatchEvent(new Event('visibilitychange'));
+      vi.advanceTimersByTime(1000);
+    });
+    expect(result.current.timeLeft).toBe(58);
+  });
+
+  it('keeps the timer running when visibility changes but it was not paused', () => {
+    const onFinish = vi.fn();
+    const { result } = renderHook(() =>
+      useGame({ difficulty: 'easy', onFinish }),
+    );
+
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+    expect(result.current.timeLeft).toBe(59);
+
+    act(() => {
+      Object.defineProperty(Document.prototype, 'hidden', {
+        value: false,
+        configurable: true,
+      });
+      document.dispatchEvent(new Event('visibilitychange'));
+      vi.advanceTimersByTime(1000);
+    });
+    expect(result.current.timeLeft).toBe(58);
   });
 });

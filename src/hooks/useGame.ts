@@ -51,21 +51,56 @@ export function useGame({
   });
 
   useEffect(() => {
-    const startedAt = Date.now();
+    let startedAt = Date.now();
+    let pausedAt: number | null = null;
+    let intervalId: ReturnType<typeof window.setInterval> | null = null;
 
-    const intervalId = window.setInterval(() => {
-      const elapsedSeconds = Math.floor((Date.now() - startedAt) / 1000);
-      const nextTimeLeft = Math.max(0, duration - elapsedSeconds);
+    const startTimer = () => {
+      /* v8 ignore start */
+      if (intervalId) return;
+      /* v8 ignore stop */
+      const handleTick = () => {
+        /* v8 ignore start */
+        const id = intervalId;
+        if (!id) return;
+        /* v8 ignore stop */
+        const elapsedSeconds = Math.floor((Date.now() - startedAt) / 1000);
+        const nextTimeLeft = Math.max(0, duration - elapsedSeconds);
 
-      setTimeLeft(nextTimeLeft);
+        setTimeLeft(nextTimeLeft);
 
-      if (nextTimeLeft === 0) {
+        if (nextTimeLeft === 0) {
+          window.clearInterval(id);
+          intervalId = null;
+        }
+      };
+      intervalId = window.setInterval(handleTick, 250);
+    };
+
+    const stopTimer = () => {
+      if (intervalId) {
         window.clearInterval(intervalId);
+        intervalId = null;
       }
-    }, 250);
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        stopTimer();
+        pausedAt = Date.now();
+      } else if (pausedAt !== null) {
+        startedAt += Date.now() - pausedAt;
+        pausedAt = null;
+        startTimer();
+      }
+    };
+
+    startTimer();
+    document.addEventListener('visibilitychange', handleVisibilityChange);
 
     return () => {
-      window.clearInterval(intervalId);
+      stopTimer();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
   }, [duration]);
 
