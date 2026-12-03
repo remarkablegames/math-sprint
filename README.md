@@ -12,6 +12,8 @@
 
 Play in your browser:
 
+- [Wavedash](https://wavedash.com/games/math-sprint/)
+- [itch.io](https://remarkablegames.itch.io/math-sprint)
 - [remarkablegames](https://remarkablegames.org/math-sprint/)
 
 Or download for desktop:
