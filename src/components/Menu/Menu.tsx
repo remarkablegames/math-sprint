@@ -19,11 +19,13 @@ export function Menu({
   return (
     <main className="w-full max-w-lg rounded-3xl border border-white/80 bg-white/90 p-6 shadow-2xl shadow-indigo-200/50 backdrop-blur sm:p-9 dark:border-slate-700/80 dark:bg-slate-900/90 dark:shadow-black/30">
       <div className="text-center">
-        <div
-          aria-hidden="true"
-          className="mx-auto flex size-16 items-center justify-center rounded-2xl bg-indigo-600 text-3xl text-white shadow-lg shadow-indigo-300/50 dark:bg-indigo-500 dark:shadow-indigo-900/50"
-        >
-          +
+        <div className="mx-auto flex size-16 items-center justify-center rounded-2xl bg-indigo-600 shadow-lg shadow-indigo-300/50 dark:shadow-indigo-900/50">
+          <img
+            src="logo.svg"
+            alt="Math Sprint"
+            className="h-12 w-12"
+            aria-hidden="true"
+          />
         </div>
         <p className="mt-4 text-sm font-bold tracking-[0.2em] text-indigo-600 uppercase dark:text-indigo-400">
           60-second arithmetic
