@@ -43,6 +43,10 @@ Or download for desktop:
 - Personal best score is saved per difficulty in your browser
 - Responsive layout with dark mode support
 
+## Credits
+
+- Sound effects from [websfx](https://github.com/remarkablemark/websfx)
+
 ## Prerequisites
 
 [nvm](https://github.com/nvm-sh/nvm#installing-and-updating):
