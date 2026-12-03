@@ -9,7 +9,7 @@ import type {
   GameResult,
 } from 'src/types/game';
 import { generateEquation } from 'src/utils/equation';
-import { cancel, error, notification } from 'websfx';
+import { cancel, deselect, error, notification } from 'websfx';
 
 interface UseGameOptions {
   difficulty: Difficulty;
@@ -149,7 +149,7 @@ export function useGame({
   }
 
   function handleMiss(value: string) {
-    error({ volume: 0.3 });
+    error({ volume: 0.2 });
     recordEquation(value, 'wrong');
     setAttempts((currentAttempts) => currentAttempts + 1);
     setStreak(0);
@@ -175,7 +175,9 @@ export function useGame({
 
   function changeInput(value: string) {
     setFeedback(null);
-    checkAnswer(value.replace(/\D/g, ''));
+    const cleaned = value.replace(/\D/g, '');
+    if (cleaned) deselect();
+    checkAnswer(cleaned);
   }
 
   function appendDigit(digit: string) {

@@ -1,7 +1,16 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { deselect } from 'websfx';
 
 import { Game } from '.';
+
+vi.mock('websfx', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('websfx')>();
+  return {
+    ...actual,
+    deselect: vi.fn(),
+  };
+});
 
 vi.mock('src/utils/equation', () => ({
   generateEquation: () => ({ left: 7, operator: '×', right: 8, answer: 56 }),
@@ -70,6 +79,30 @@ describe('Game component', () => {
 
     expect(screen.getByTestId('score')).toHaveTextContent('1');
     expect(screen.getByText('Correct!')).toBeInTheDocument();
+  });
+
+  it('plays type sound on keyboard typing', async () => {
+    const user = userEvent.setup();
+    renderGame();
+
+    await user.type(screen.getByLabelText('Your answer'), '5');
+
+    expect(vi.mocked(deselect)).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not play deselect sound when clearing input', async () => {
+    const user = userEvent.setup();
+    renderGame();
+
+    await user.type(screen.getByLabelText('Your answer'), '5');
+    expect(vi.mocked(deselect)).toHaveBeenCalledTimes(1);
+
+    fireEvent.change(screen.getByLabelText('Your answer'), {
+      target: { value: '' },
+    });
+
+    expect(vi.mocked(deselect)).toHaveBeenCalledTimes(1);
+    expect(screen.getByLabelText('Your answer')).toHaveValue('');
   });
 
   it('deletes the last digit', async () => {
