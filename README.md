@@ -22,6 +22,8 @@ Or download for desktop:
 - [macOS](https://github.com/remarkablegames/math-sprint/releases/latest/download/macos.zip)
 - [Linux](https://github.com/remarkablegames/math-sprint/releases/latest/download/linux.zip)
 
+Read the [blog post](https://remarkablegames.org/posts/math-sprint/).
+
 ## How to Play
 
 - Select a difficulty: **Easy**, **Medium**, **Hard**
