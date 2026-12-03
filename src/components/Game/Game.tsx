@@ -168,7 +168,6 @@ export function Game({ difficulty, onFinish, onQuit }: GameProps) {
             onChange={(event) => {
               changeInput(event.target.value);
             }}
-            placeholder="?"
             ref={inputRef}
             spellCheck={false}
             type="text"
